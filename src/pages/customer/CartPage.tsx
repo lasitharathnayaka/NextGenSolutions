@@ -27,6 +27,7 @@ const ADMIN_WHATSAPP_NUMBER = (
 function buildWhatsAppOrderUrl(params: {
   orderNumber: string;
   customerName: string;
+  customerPhone: string;
   customerEmail: string;
   shippingAddress: string;
   items: { productId?: string; name: string; quantity: number; unitPrice: number }[];
@@ -48,6 +49,7 @@ function buildWhatsAppOrderUrl(params: {
     ``,
     `*Customer Details:*`,
     `• Name: ${params.customerName}`,
+    `• Phone: ${params.customerPhone}`,
     `• Email: ${params.customerEmail}`,
     `• Delivery Address: ${params.shippingAddress}`,
     ``,
@@ -77,6 +79,7 @@ export function CartPage() {
     clearCart,
   } = useCart();
   const [customerName, setCustomerName] = useState('');
+  const [customerPhone, setCustomerPhone] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
   const [shippingAddress, setShippingAddress] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -108,6 +111,7 @@ export function CartPage() {
     const whatsappUrl = buildWhatsAppOrderUrl({
       orderNumber: orderNum,
       customerName: customerName.trim(),
+      customerPhone: customerPhone.trim(),
       customerEmail: customerEmail.trim(),
       shippingAddress: shippingAddress.trim(),
       items: orderItems,
@@ -119,6 +123,7 @@ export function CartPage() {
       orderNumber: orderNum,
       userId: user?.uid ?? null,
       customerName: customerName.trim(),
+      customerPhone: customerPhone.trim(),
       customerEmail: customerEmail.trim(),
       shippingAddress: shippingAddress.trim(),
       subtotal,
@@ -433,6 +438,19 @@ export function CartPage() {
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="e.g. Kasun Perera"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-semibold text-slate-700">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        value={customerPhone}
+                        onChange={(e) => setCustomerPhone(e.target.value)}
+                        placeholder="e.g. 077 123 4567"
                         className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none"
                       />
                     </div>

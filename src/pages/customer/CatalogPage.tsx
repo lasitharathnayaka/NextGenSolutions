@@ -183,14 +183,14 @@ export function CatalogPage() {
 
   const toggleCondition = (cond: ProductCondition) => {
     setSelectedConditions((prev) =>
-      prev.includes(cond) ? prev.filter((c) => c !== cond) : [...prev, cond],
+      prev.length === 1 && prev[0] === cond ? [] : [cond],
     );
     setCurrentPage(1);
   };
 
   const toggleCategory = (cat: ProductCategory) => {
     setSelectedCategories((prev) =>
-      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat],
+      prev.length === 1 && prev[0] === cat ? [] : [cat],
     );
     setCurrentPage(1);
   };
@@ -202,7 +202,7 @@ export function CatalogPage() {
 
   const toggleBrand = (brand: ProductBrand) => {
     setSelectedBrands((prev) =>
-      prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand],
+      prev.length === 1 && prev[0] === brand ? [] : [brand],
     );
     setCurrentPage(1);
   };

@@ -82,6 +82,7 @@ interface AdminInventoryItem {
   serial: string;
   stock: number;
   price: number;
+  purchasePrice?: number;
   warranty: string;
   batteryHealth?: string;
   osInstallation?: string;
@@ -111,6 +112,7 @@ interface CustomerOrderLineItem {
 interface CustomerOrderItem {
   id: string;
   customer: string;
+  customerPhone?: string;
   customerEmail?: string;
   shippingAddress?: string;
   createdAt?: string;
@@ -671,6 +673,8 @@ export function AdminDashboardPage() {
           serial: r.serial_number ?? 'N/A',
           stock: r.stock,
           price: Number(r.price),
+          purchasePrice:
+            typeof r.purchase_price === 'number' ? r.purchase_price : undefined,
           warranty: r.warranty,
           batteryHealth: r.battery_health ?? undefined,
           osInstallation: r.os_installation ?? undefined,
@@ -727,6 +731,7 @@ export function AdminDashboardPage() {
             return {
               id: r.order_number,
               customer: r.customer_name,
+              customerPhone: r.customer_phone ?? undefined,
               customerEmail: r.customer_email,
               shippingAddress: r.shipping_address,
               createdAt: r.created_at?.toDate
@@ -781,6 +786,7 @@ export function AdminDashboardPage() {
   const [formSerial, setFormSerial] = useState('');
   const [formStock, setFormStock] = useState('10');
   const [formPrice, setFormPrice] = useState('999');
+  const [formPurchasePrice, setFormPurchasePrice] = useState('');
   const [formWarranty, setFormWarranty] = useState('1 Yr Warranty');
   const [formBatteryHealth, setFormBatteryHealth] =
     useState('100% Factory New');
@@ -978,6 +984,7 @@ export function AdminDashboardPage() {
     setFormSerial(`SN-${Math.floor(100000 + Math.random() * 900000)}`);
     setFormStock('10');
     setFormPrice('150000');
+    setFormPurchasePrice('');
     setFormWarranty('1 Yr Warranty');
     setFormBatteryHealth('100% Factory New');
     setFormOsInstallation('Windows 11 Pro (Licensed)');
@@ -997,6 +1004,9 @@ export function AdminDashboardPage() {
     setFormSerial(item.serial);
     setFormStock(String(item.stock));
     setFormPrice(String(item.price));
+    setFormPurchasePrice(
+      item.purchasePrice != null ? String(item.purchasePrice) : '',
+    );
     setFormWarranty(item.warranty);
     setFormBatteryHealth(
       item.batteryHealth ||
@@ -1077,6 +1087,10 @@ export function AdminDashboardPage() {
       serial: formSerial.trim() || 'N/A',
       stock: Math.max(0, Number(formStock) || 0),
       price: Math.max(0, Number(formPrice) || 0),
+      purchasePrice:
+        formPurchasePrice.trim() !== ''
+          ? Math.max(0, Number(formPurchasePrice) || 0)
+          : undefined,
       warranty: formWarranty.trim() || '1 Yr Warranty',
       batteryHealth: formBatteryHealth,
       osInstallation: formOsInstallation,
@@ -1102,6 +1116,7 @@ export function AdminDashboardPage() {
         condition_label: payload.condition,
         ram_capacity: null,
         price: payload.price,
+        purchase_price: payload.purchasePrice ?? null,
         stock: payload.stock,
         warranty: payload.warranty,
         warranty_tone: payload.condition === 'Brand New' ? 'official' : 'seller',
@@ -1910,12 +1925,23 @@ export function AdminDashboardPage() {
                               </span>
                             </div>
                           </td>
-                          <td className="px-4 py-3.5 font-extrabold text-slate-900">
-                            Rs.{' '}
-                            {item.price.toLocaleString('en-US', {
-                              minimumFractionDigits: 2,
-                              maximumFractionDigits: 2,
-                            })}
+                          <td className="px-4 py-3.5 whitespace-nowrap">
+                            <p className="font-extrabold text-slate-900">
+                              Rs.{' '}
+                              {item.price.toLocaleString('en-US', {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                              })}
+                            </p>
+                            {item.purchasePrice != null && (
+                              <p className="mt-0.5 text-[10px] font-semibold text-slate-400">
+                                Buy: Rs.{' '}
+                                {item.purchasePrice.toLocaleString('en-US', {
+                                  minimumFractionDigits: 2,
+                                  maximumFractionDigits: 2,
+                                })}
+                              </p>
+                            )}
                           </td>
                           <td className="px-4 py-3.5 text-slate-500">
                             {item.warranty}
@@ -3216,6 +3242,11 @@ export function AdminDashboardPage() {
                     <p className="mt-1 font-bold text-slate-900">
                       {activeOrder.customer}
                     </p>
+                    {activeOrder.customerPhone && (
+                      <p className="mt-0.5 text-[11px] font-semibold text-[#0284c7]">
+                        {activeOrder.customerPhone}
+                      </p>
+                    )}
                     {activeOrder.customerEmail && (
                       <p className="mt-0.5 text-[11px] text-slate-500">
                         {activeOrder.customerEmail}
@@ -3952,7 +3983,7 @@ export function AdminDashboardPage() {
 
                     <div>
                       <label className="block font-semibold text-slate-700">
-                        Price (Rs.)
+                        Sell Price (Rs.)
                       </label>
                       <input
                         type="number"
@@ -3961,6 +3992,26 @@ export function AdminDashboardPage() {
                         value={formPrice}
                         onChange={(e) => setFormPrice(e.target.value)}
                         className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <label className="block font-semibold text-slate-700">
+                          Purchase Price (Rs.)
+                        </label>
+                        <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+                          Admin Only
+                        </span>
+                      </div>
+                      <input
+                        type="number"
+                        min={0}
+                        step="0.01"
+                        value={formPurchasePrice}
+                        onChange={(e) => setFormPurchasePrice(e.target.value)}
+                        placeholder="Hidden from customers"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none"
                       />
                     </div>
 

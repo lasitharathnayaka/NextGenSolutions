@@ -26,6 +26,7 @@ export interface DbProduct {
   condition_label: string;
   ram_capacity: '16GB' | '32GB' | '64GB' | null;
   price: number;
+  purchase_price?: number | null;
   stock: number;
   warranty: string;
   warranty_tone: 'official' | 'seller';

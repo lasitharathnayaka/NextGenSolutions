@@ -38,6 +38,7 @@ export interface DbOrderRecord {
   user_id?: string | null;
   customer_name: string;
   customer_email: string;
+  customer_phone?: string | null;
   shipping_address?: string;
   total: number;
   payment_status: string;

@@ -345,21 +345,22 @@ export function HomePage() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-[11px] font-medium text-sky-400">
                 <Sparkles className="h-3 w-3" />
-                <span>Enterprise Hardware &amp; Diagnostics</span>
+                <span>NextGenSolution · Tech &amp; Repairs</span>
               </div>
 
               <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
-                Next-Gen Hardware,
+                Power Your World
                 <br />
-                Certified Refurbished &amp;
-                <br />
-                Expert Repairs
+                with{' '}
+                <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
+                  Next-Gen Tech
+                </span>
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-[15px]">
-                Engineered for peak performance. Explore enterprise-grade
-                workstations, high-speed storage components, and instant
-                software licensing backed by industry-leading warranties.
+                Shop brand new and certified used laptops, desktops, PC parts,
+                and genuine software — plus fast, reliable repair services
+                backed by warranty.
               </p>
 
               {/* CTA Row */}
