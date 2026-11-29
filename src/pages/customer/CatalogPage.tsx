@@ -20,6 +20,12 @@ import {
   Cpu,
   HardDrive,
   Truck,
+  Keyboard,
+  Zap,
+  Fan,
+  Box,
+  Headphones,
+  CircuitBoard,
 } from 'lucide-react';
 import {
   CATALOG_PRODUCTS,
@@ -42,11 +48,35 @@ function mapDbProductToCatalog(p: DbProduct): CatalogProduct {
     p.category === 'Laptops' ||
     p.category === 'Desktops' ||
     p.category === 'RAM' ||
-    p.category === 'SSD / Storage'
+    p.category === 'SSD / Storage' ||
+    p.category === 'Motherboard - Intel' ||
+    p.category === 'Motherboard - AMD' ||
+    p.category === 'Processors' ||
+    p.category === 'Power Supply & UPS' ||
+    p.category === 'Cooling & Lighting' ||
+    p.category === 'Casings' ||
+    p.category === 'Keyboard & Mouse' ||
+    p.category === 'Speakers & Headsets'
       ? p.category
       : rawCat.includes('storage') || rawCat.includes('ssd') || rawCat.includes('hdd')
         ? 'SSD / Storage'
-        : 'RAM';
+        : rawCat.includes('motherboard')
+          ? rawCat.includes('amd')
+            ? 'Motherboard - AMD'
+            : 'Motherboard - Intel'
+          : rawCat.includes('processor') || rawCat.includes('cpu')
+            ? 'Processors'
+            : rawCat.includes('power') || rawCat.includes('ups')
+              ? 'Power Supply & UPS'
+              : rawCat.includes('cool') || rawCat.includes('light')
+                ? 'Cooling & Lighting'
+                : rawCat.includes('casing')
+                  ? 'Casings'
+                  : rawCat.includes('keyboard') || rawCat.includes('mouse')
+                    ? 'Keyboard & Mouse'
+                    : rawCat.includes('speaker') || rawCat.includes('headset')
+                      ? 'Speakers & Headsets'
+                      : 'RAM';
   const brand: ProductBrand =
     p.brand === 'Dell' ||
     p.brand === 'Lenovo' ||
@@ -92,6 +122,14 @@ const CATEGORIES: ProductCategory[] = [
   'Desktops',
   'RAM',
   'SSD / Storage',
+  'Motherboard - Intel',
+  'Motherboard - AMD',
+  'Processors',
+  'Power Supply & UPS',
+  'Cooling & Lighting',
+  'Casings',
+  'Keyboard & Mouse',
+  'Speakers & Headsets',
 ];
 
 const BRANDS: ProductBrand[] = ['Dell', 'Lenovo', 'HP', 'ASUS', 'Samsung'];
@@ -278,9 +316,25 @@ export function CatalogPage() {
             ? 'ssd hdd nvme storage drive'
             : item.category === 'RAM'
               ? 'ram memory ddr4 ddr5'
-              : item.category === 'Laptops'
-                ? 'laptop notebook ultrabook'
-                : 'desktop workstation pc monitor';
+              : item.category === 'Motherboard - Intel'
+                ? 'motherboard mobo intel lga board'
+                : item.category === 'Motherboard - AMD'
+                  ? 'motherboard mobo amd am4 am5 ryzen board'
+                : item.category === 'Processors'
+                  ? 'processor cpu ryzen intel core'
+                  : item.category === 'Power Supply & UPS'
+                    ? 'power supply psu ups battery'
+                    : item.category === 'Cooling & Lighting'
+                      ? 'cooling fan aio liquid cooler rgb lighting'
+                      : item.category === 'Casings'
+                        ? 'casing pc case tower cabinet'
+                        : item.category === 'Keyboard & Mouse'
+                          ? 'keyboard mouse gaming mechanical'
+                          : item.category === 'Speakers & Headsets'
+                            ? 'speaker headset headphone audio'
+                            : item.category === 'Laptops'
+                              ? 'laptop notebook ultrabook'
+                              : 'desktop workstation pc monitor';
         const haystack = [
           item.name,
           item.sku,
@@ -484,9 +538,23 @@ export function CatalogPage() {
       case 'Desktops':
         return Monitor;
       case 'RAM':
+      case 'Processors':
         return Cpu;
       case 'SSD / Storage':
         return HardDrive;
+      case 'Motherboard - Intel':
+      case 'Motherboard - AMD':
+        return CircuitBoard;
+      case 'Power Supply & UPS':
+        return Zap;
+      case 'Cooling & Lighting':
+        return Fan;
+      case 'Casings':
+        return Box;
+      case 'Keyboard & Mouse':
+        return Keyboard;
+      case 'Speakers & Headsets':
+        return Headphones;
     }
   };
 

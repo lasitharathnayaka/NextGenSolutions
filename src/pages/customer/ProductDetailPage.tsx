@@ -1012,15 +1012,19 @@ export function ProductDetailPage() {
           const lower = cat.toLowerCase();
           if (lower.includes('ssd') || lower.includes('storage')) return 'ssd';
           if (lower.includes('ram') || lower.includes('memory')) return 'ram';
+          if (lower.includes('motherboard')) return 'motherboard';
+          if (lower.includes('processor') || lower.includes('cpu')) return 'processor';
+          if (lower.includes('power') || lower.includes('ups')) return 'psu';
+          if (lower.includes('cool') || lower.includes('light')) return 'cooling';
+          if (lower.includes('casing')) return 'casing';
+          if (lower.includes('keyboard') || lower.includes('mouse')) return 'keyboard-mouse';
+          if (lower.includes('speaker') || lower.includes('headset')) return 'audio';
           if (lower.includes('component')) return 'components';
           return 'systems'; // Laptops & Desktops
         };
 
         const currentGroup = normalizeCompareGroup(product.categoryLabel);
-        const isComponentOrStorage =
-          currentGroup === 'ssd' ||
-          currentGroup === 'ram' ||
-          currentGroup === 'components';
+        const isComponentOrStorage = currentGroup !== 'systems';
 
         const comparePool: { id: string; label: string; detail: ProductDetailData }[] = [];
         const seenIds = new Set<string>([product.id]);

@@ -76,7 +76,20 @@ interface AdminInventoryItem {
   id: string;
   name: string;
   subtitle: string;
-  category: 'Laptops' | 'Storage' | 'Components' | 'Desktops';
+  category:
+    | 'Laptops'
+    | 'Desktops'
+    | 'RAM'
+    | 'Storage'
+    | 'Motherboard - Intel'
+    | 'Motherboard - AMD'
+    | 'Processors'
+    | 'Power Supply & UPS'
+    | 'Cooling & Lighting'
+    | 'Casings'
+    | 'Keyboard & Mouse'
+    | 'Speakers & Headsets'
+    | 'Components';
   condition: 'Brand New' | 'Used - Grade A' | 'Used - Grade B';
   sku: string;
   serial: string;
@@ -667,7 +680,7 @@ export function AdminDashboardPage() {
           id: r.id,
           name: r.name,
           subtitle: r.subtitle ?? '',
-          category: r.category === 'RAM' || r.category === 'SSD / Storage' ? 'Storage' : r.category,
+          category: r.category === 'SSD / Storage' ? 'Storage' : r.category,
           condition: r.condition,
           sku: r.sku,
           serial: r.serial_number ?? 'N/A',
@@ -959,7 +972,16 @@ export function AdminDashboardPage() {
     const prefixMap: Record<AdminInventoryItem['category'], string> = {
       Laptops: 'NGS-LAP',
       Desktops: 'NGS-DSK',
+      RAM: 'NGS-RAM',
       Storage: 'NGS-STG',
+      'Motherboard - Intel': 'NGS-MBI',
+      'Motherboard - AMD': 'NGS-MBA',
+      Processors: 'NGS-CPU',
+      'Power Supply & UPS': 'NGS-PSU',
+      'Cooling & Lighting': 'NGS-CLG',
+      Casings: 'NGS-CAS',
+      'Keyboard & Mouse': 'NGS-KBM',
+      'Speakers & Headsets': 'NGS-AUD',
       Components: 'NGS-CMP',
     };
     const prefix = prefixMap[category];
@@ -3909,14 +3931,42 @@ export function AdminDashboardPage() {
                           setFormCategory(nextCategory);
                           if (!editingItem) {
                             setFormSku(generateNextSku(nextCategory, inventory));
+                            if (
+                              nextCategory !== 'Laptops' &&
+                              nextCategory !== 'Desktops'
+                            ) {
+                              setFormBatteryHealth('N/A (Desktop / Component)');
+                              setFormOsInstallation('N/A (Component / Storage)');
+                            }
                           }
                         }}
                         className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none cursor-pointer"
                       >
                         <option value="Laptops">Laptops</option>
                         <option value="Desktops">Desktops</option>
-                        <option value="Storage">Storage</option>
-                        <option value="Components">Components</option>
+                        <option value="RAM">RAM</option>
+                        <option value="Storage">SSD / Storage</option>
+                        <option value="Motherboard - Intel">
+                          Motherboard - Intel
+                        </option>
+                        <option value="Motherboard - AMD">
+                          Motherboard - AMD
+                        </option>
+                        <option value="Processors">Processors</option>
+                        <option value="Power Supply & UPS">
+                          Power Supply &amp; UPS
+                        </option>
+                        <option value="Cooling & Lighting">
+                          Cooling &amp; Lighting
+                        </option>
+                        <option value="Casings">Casings</option>
+                        <option value="Keyboard & Mouse">
+                          Keyboard &amp; Mouse
+                        </option>
+                        <option value="Speakers & Headsets">
+                          Speakers &amp; Headsets
+                        </option>
+                        <option value="Components">Components (Other)</option>
                       </select>
                     </div>
 

@@ -1,5 +1,17 @@
 export type ProductCondition = 'Brand New' | 'Used - Grade A' | 'Used - Grade B';
-export type ProductCategory = 'Laptops' | 'Desktops' | 'RAM' | 'SSD / Storage';
+export type ProductCategory =
+  | 'Laptops'
+  | 'Desktops'
+  | 'RAM'
+  | 'SSD / Storage'
+  | 'Motherboard - Intel'
+  | 'Motherboard - AMD'
+  | 'Processors'
+  | 'Power Supply & UPS'
+  | 'Cooling & Lighting'
+  | 'Casings'
+  | 'Keyboard & Mouse'
+  | 'Speakers & Headsets';
 export type ProductBrand = 'Dell' | 'Lenovo' | 'HP' | 'ASUS' | 'Samsung' | 'Kingston';
 export type RamCapacity = '16GB' | '32GB' | '64GB';
 

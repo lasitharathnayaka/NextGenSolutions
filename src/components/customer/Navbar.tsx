@@ -156,11 +156,25 @@ export function Navbar() {
             ? 'ssd hdd nvme storage drive'
             : catLower.includes('ram')
               ? 'ram memory ddr4 ddr5'
-              : catLower.includes('laptop')
-                ? 'laptop notebook ultrabook'
-                : catLower.includes('desktop')
-                  ? 'desktop workstation pc monitor'
-                  : 'components hardware';
+              : catLower.includes('motherboard')
+                ? 'motherboard mobo amd intel board'
+                : catLower.includes('processor')
+                  ? 'processor cpu ryzen intel core'
+                  : catLower.includes('power') || catLower.includes('ups')
+                    ? 'power supply psu ups battery'
+                    : catLower.includes('cool') || catLower.includes('light')
+                      ? 'cooling fan aio liquid cooler rgb lighting'
+                      : catLower.includes('casing')
+                        ? 'casing pc case tower cabinet'
+                        : catLower.includes('keyboard') || catLower.includes('mouse')
+                          ? 'keyboard mouse gaming mechanical peripheral'
+                          : catLower.includes('speaker') || catLower.includes('headset')
+                            ? 'speaker headset headphone mic audio'
+                            : catLower.includes('laptop')
+                              ? 'laptop notebook ultrabook'
+                              : catLower.includes('desktop')
+                                ? 'desktop workstation pc monitor'
+                                : 'components hardware';
         return {
           id: p.slug || p.id,
           name: p.name,

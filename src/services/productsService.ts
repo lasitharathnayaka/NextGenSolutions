@@ -20,7 +20,20 @@ export interface DbProduct {
   serial_number: string | null;
   name: string;
   subtitle: string | null;
-  category: 'Laptops' | 'Desktops' | 'RAM' | 'SSD / Storage' | 'Components';
+  category:
+    | 'Laptops'
+    | 'Desktops'
+    | 'RAM'
+    | 'SSD / Storage'
+    | 'Motherboard - Intel'
+    | 'Motherboard - AMD'
+    | 'Processors'
+    | 'Power Supply & UPS'
+    | 'Cooling & Lighting'
+    | 'Casings'
+    | 'Keyboard & Mouse'
+    | 'Speakers & Headsets'
+    | 'Components';
   brand: string;
   condition: 'Brand New' | 'Used - Grade A' | 'Used - Grade B';
   condition_label: string;

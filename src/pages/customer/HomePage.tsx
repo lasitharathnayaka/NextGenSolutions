@@ -187,11 +187,9 @@ export function HomePage() {
           .slice(0, 8)
           .map((p): FeaturedDealProduct => {
             const dealCategory: DealCategory =
-              p.category === 'RAM' ||
-              p.category === 'SSD / Storage' ||
-              p.category === 'Components'
-                ? 'components'
-                : 'workstations';
+              p.category === 'Laptops' || p.category === 'Desktops'
+                ? 'workstations'
+                : 'components';
             const specLines =
               p.specs && p.specs.length > 0
                 ? p.specs.slice(0, 3)
