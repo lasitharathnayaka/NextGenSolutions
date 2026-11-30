@@ -38,7 +38,7 @@ const TIME_SLOTS = [
 const COURIER_FEE = 1500;
 const TAX_RATE = 0.08;
 const ADMIN_WHATSAPP_NUMBER = (
-  (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94760336703'
+  (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94713503365'
 ).replace(/\D/g, '');
 
 export function BookRepairPage() {

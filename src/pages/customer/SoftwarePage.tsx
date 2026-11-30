@@ -312,7 +312,7 @@ export function SoftwarePage() {
   };
 
   const adminWhatsApp = (
-    (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94760336703'
+    (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94713503365'
   ).replace(/\D/g, '');
 
   const handleChatSubmit = (e: FormEvent) => {
@@ -339,7 +339,7 @@ export function SoftwarePage() {
       { sender: 'user', text: trimmed },
       {
         sender: 'engineer',
-        text: 'Opening WhatsApp directly with our NextGenSolution activation engineer (+94 76 033 6703) with your message pre-filled!',
+        text: 'Opening WhatsApp directly with our NextGenSolution activation engineer (+94 71 350 3365) with your message pre-filled!',
       },
     ]);
     setChatInput('');

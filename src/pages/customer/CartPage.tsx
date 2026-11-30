@@ -19,9 +19,9 @@ import { useCart } from '@/contexts/CartContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { placeOrder } from '@/services/ordersService';
 
-// Admin WhatsApp number (international format, digits only, e.g. 94760336703)
+// Admin WhatsApp number (international format, digits only, e.g. 94713503365)
 const ADMIN_WHATSAPP_NUMBER = (
-  (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94760336703'
+  (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94713503365'
 ).replace(/\D/g, '');
 
 function buildWhatsAppOrderUrl(params: {

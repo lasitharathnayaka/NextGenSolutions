@@ -116,7 +116,7 @@ export function SupportPage() {
     null,
   );
   const adminWhatsApp = (
-    import.meta.env.VITE_ADMIN_WHATSAPP || '94760336703'
+    import.meta.env.VITE_ADMIN_WHATSAPP || '94713503365'
   ).replace(/[^\d]/g, '');
 
   useEffect(() => {
@@ -263,7 +263,7 @@ export function SupportPage() {
       { sender: 'user', text: trimmed },
       {
         sender: 'engineer',
-        text: 'Opening WhatsApp directly with our NextGenSolution engineer (+94 76 033 6703) with your question pre-filled!',
+        text: 'Opening WhatsApp directly with our NextGenSolution engineer (+94 71 350 3365) with your question pre-filled!',
       },
     ]);
     setChatInput('');
@@ -706,10 +706,10 @@ export function SupportPage() {
                 <div className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-sky-400" />
                   <a
-                    href="tel:+94760336703"
+                    href="tel:+94713503365"
                     className="hover:text-sky-400 transition"
                   >
-                    +94 76 033 6703
+                    +94 71 350 3365
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">

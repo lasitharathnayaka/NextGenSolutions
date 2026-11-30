@@ -102,7 +102,7 @@ export function downloadOrderInvoicePdf(order: DbOrderRecord): void {
     0.95,
   );
   drawText(
-    '130/55, Wijaya Sewana, Honnanthara South, Piliyandala  |  WhatsApp: +94 76 033 6703',
+    '130/55, Wijaya Sewana, Honnanthara South, Piliyandala  |  WhatsApp: +94 71 350 3365',
     44,
     756,
     8.5,
@@ -238,7 +238,7 @@ export function downloadOrderInvoicePdf(order: DbOrderRecord): void {
     0.5,
   );
   drawText(
-    'For support, warranty claims, or delivery inquiries, message us on WhatsApp at +94 76 033 6703.',
+    'For support, warranty claims, or delivery inquiries, message us on WhatsApp at +94 71 350 3365.',
     44,
     64,
     8.5,

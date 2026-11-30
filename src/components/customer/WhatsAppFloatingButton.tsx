@@ -1,5 +1,5 @@
 const ADMIN_WHATSAPP_NUMBER = (
-  (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94760336703'
+  (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94713503365'
 ).replace(/\D/g, '');
 
 const DEFAULT_INQUIRY_MESSAGE =
