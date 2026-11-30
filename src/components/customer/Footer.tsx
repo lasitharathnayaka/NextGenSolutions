@@ -289,7 +289,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/product/dell-latitude-7430"
+                  to="/product"
                   className="hover:text-sky-400 transition"
                 >
                   Inspection Reports
@@ -346,6 +346,13 @@ export function Footer() {
             <Link to="/support" className="hover:text-slate-300 transition">
               Warranty Policy
             </Link>
+            <span className="hidden sm:inline text-slate-700">•</span>
+            <span className="text-slate-400">
+              Designed &amp; Developed by{' '}
+              <span className="font-semibold text-sky-400">
+                Lasitha Rathnayake
+              </span>
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
