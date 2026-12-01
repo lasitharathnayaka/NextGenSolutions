@@ -35,8 +35,6 @@ const TIME_SLOTS = [
   '04:00 PM - 06:00 PM',
 ];
 
-const COURIER_FEE = 1500;
-const TAX_RATE = 0.08;
 const ADMIN_WHATSAPP_NUMBER = (
   (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94713503365'
 ).replace(/\D/g, '');
@@ -95,10 +93,9 @@ export function BookRepairPage() {
     visibleServices[0] ??
     null;
 
-  const shippingFee = logistics === 'courier' ? COURIER_FEE : 0;
-  const subtotal = (selectedService?.price ?? 0) + shippingFee;
-  const estimatedTax = Number((subtotal * TAX_RATE).toFixed(2));
-  const totalDue = subtotal + estimatedTax;
+  const subtotal = selectedService?.price ?? 0;
+  const estimatedTax = 0;
+  const totalDue = subtotal;
 
   const handleConfirmBooking = async (e: FormEvent) => {
     e.preventDefault();
@@ -676,9 +673,11 @@ export function BookRepairPage() {
                           : 'Insured Two-Way Transit'}
                       </p>
                     </div>
-                    <span className="shrink-0 font-bold text-slate-900">
-                      {shippingFee === 0 ? 'Free' : `Rs. ${shippingFee.toFixed(2)}`}
-                    </span>
+                    {logistics === 'drop-off' && (
+                      <span className="shrink-0 font-bold text-slate-900">
+                        Free
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -692,9 +691,6 @@ export function BookRepairPage() {
                   </div>
                   <div className="flex items-center justify-between text-slate-500">
                     <span>Estimated Tax</span>
-                    <span className="font-semibold text-slate-700">
-                      Rs. {estimatedTax.toFixed(2)}
-                    </span>
                   </div>
                   <div className="flex items-center justify-between pt-2 text-sm">
                     <span className="font-bold text-slate-900">
