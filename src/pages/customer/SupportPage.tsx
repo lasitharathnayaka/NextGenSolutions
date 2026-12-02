@@ -714,7 +714,7 @@ export function SupportPage() {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-sky-400" />
-                  <span>support@nextgensolutions.io</span>
+                  <span>suport.nextgensolution@gmail.com</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Clock className="h-4 w-4 shrink-0 text-sky-400" />

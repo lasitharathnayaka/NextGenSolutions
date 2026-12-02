@@ -160,10 +160,10 @@ export function Footer() {
               <div className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 text-sky-400 shrink-0" />
                 <a
-                  href="mailto:support@nextgensolutions.io"
+                  href="mailto:suport.nextgensolution@gmail.com"
                   className="hover:text-sky-400 transition"
                 >
-                  support@nextgensolutions.io
+                  suport.nextgensolution@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-2">
