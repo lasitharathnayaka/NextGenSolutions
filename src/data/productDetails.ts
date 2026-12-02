@@ -438,8 +438,8 @@ export function buildProductDetailFromDb(dbItem: DbProduct): ProductDetailData {
         : dbItem.specs?.length
           ? [{ label: 'Key Specifications', value: dbItem.specs.join(' · ') }]
           : []),
-      ...(dbItem.serial_number
-        ? [{ label: 'Serial Reference', value: dbItem.serial_number }]
+      ...(dbItem.serial_number && dbItem.serial_number !== 'N/A'
+        ? [{ label: 'Model Number', value: dbItem.serial_number }]
         : []),
       { label: 'Warranty Coverage', value: dbItem.warranty || '1 Yr Warranty' },
     ],

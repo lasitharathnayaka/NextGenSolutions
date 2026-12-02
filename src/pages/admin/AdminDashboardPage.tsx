@@ -1003,7 +1003,7 @@ export function AdminDashboardPage() {
     setFormCategory(defaultCategory);
     setFormCondition('Brand New');
     setFormSku(generateNextSku(defaultCategory, inventory));
-    setFormSerial(`SN-${Math.floor(100000 + Math.random() * 900000)}`);
+    setFormSerial('');
     setFormStock('10');
     setFormPrice('150000');
     setFormPurchasePrice('');
@@ -1737,7 +1737,7 @@ export function AdminDashboardPage() {
                       setSearchQuery(e.target.value);
                       setCurrentPage(1);
                     }}
-                    placeholder="Search name or serial..."
+                    placeholder="Search name or model..."
                     className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pl-8.5 pr-7 text-xs text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-sky-500"
                   />
                   {searchQuery && (
@@ -1832,7 +1832,7 @@ export function AdminDashboardPage() {
                       <th className="px-4 py-3">Thumbnail &amp; Product Name</th>
                       <th className="px-4 py-3">Category</th>
                       <th className="px-4 py-3">Condition</th>
-                      <th className="px-4 py-3">Serial Number</th>
+                      <th className="px-4 py-3">Model Number</th>
                       <th className="px-4 py-3">Stock &amp; Availability</th>
                       <th className="px-4 py-3">Price</th>
                       <th className="px-4 py-3">Warranty</th>
@@ -4008,13 +4008,14 @@ export function AdminDashboardPage() {
 
                     <div>
                       <label className="block font-semibold text-slate-700">
-                        Serial Number
+                        Model Number
                       </label>
                       <input
                         type="text"
                         value={formSerial}
                         onChange={(e) => setFormSerial(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 font-mono text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+                        placeholder="e.g. IdeaPad Slim 3 15IRH8"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 font-mono text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none"
                       />
                     </div>
 
