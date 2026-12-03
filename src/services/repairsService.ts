@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDocs,
   onSnapshot,
@@ -152,6 +153,18 @@ export async function updateRepairStage(
       stage,
       updated_at: serverTimestamp(),
     });
+    return { error: null };
+  } catch (err) {
+    return { error: (err as Error).message };
+  }
+}
+
+export async function deleteRepairBookingByTicket(
+  ticketNumber: string,
+): Promise<{ error: string | null }> {
+  if (!isFirebaseConfigured || !db) return { error: null };
+  try {
+    await deleteDoc(doc(db, 'repair_bookings', ticketNumber));
     return { error: null };
   } catch (err) {
     return { error: (err as Error).message };

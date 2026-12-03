@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDocs,
   onSnapshot,
@@ -140,6 +141,18 @@ export async function updateOrderFulfillment(
       fulfillment_status: fulfillmentStatus,
       updated_at: serverTimestamp(),
     });
+    return { error: null };
+  } catch (err) {
+    return { error: (err as Error).message };
+  }
+}
+
+export async function deleteOrderByNumber(
+  orderNumber: string,
+): Promise<{ error: string | null }> {
+  if (!isFirebaseConfigured || !db) return { error: null };
+  try {
+    await deleteDoc(doc(db, 'orders', orderNumber));
     return { error: null };
   } catch (err) {
     return { error: (err as Error).message };

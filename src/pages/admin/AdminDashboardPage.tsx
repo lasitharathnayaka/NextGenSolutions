@@ -38,8 +38,16 @@ import {
   deleteSoftwareProductByBatch,
   subscribeSoftwareProducts,
 } from '@/services/softwareService';
-import { fetchRepairBookings, updateRepairStage } from '@/services/repairsService';
-import { fetchOrders, updateOrderFulfillment } from '@/services/ordersService';
+import {
+  deleteRepairBookingByTicket,
+  fetchRepairBookings,
+  updateRepairStage,
+} from '@/services/repairsService';
+import {
+  deleteOrderByNumber,
+  fetchOrders,
+  updateOrderFulfillment,
+} from '@/services/ordersService';
 import { CATALOG_PRODUCTS } from '@/data/catalogProducts';
 import { FEATURED_DEALS } from '@/data/featuredProducts';
 import {
@@ -1264,6 +1272,7 @@ export function AdminDashboardPage() {
   };
 
   const [savingTicketId, setSavingTicketId] = useState<string | null>(null);
+  const [deletingTicketId, setDeletingTicketId] = useState<string | null>(null);
   const [ticketOrderIdSearch, setTicketOrderIdSearch] = useState('');
   const [ticketStatusBanner, setTicketStatusBanner] = useState<{
     type: 'success' | 'error';
@@ -1311,7 +1320,38 @@ export function AdminDashboardPage() {
     }
   };
 
+  const handleDeleteTicket = async (ticket: ServiceTicketItem) => {
+    const displayId = ticket.id.replace(/^NGS-REP-/i, 'NGS-ORD-');
+    if (
+      !window.confirm(
+        `Delete repair booking #${displayId} (${ticket.customer}) permanently?`,
+      )
+    ) {
+      return;
+    }
+    setTicketStatusBanner(null);
+    setDeletingTicketId(ticket.id);
+    setTickets((prev) => prev.filter((t) => t.id !== ticket.id));
+
+    const { error } = await deleteRepairBookingByTicket(ticket.id);
+    setDeletingTicketId(null);
+
+    if (error) {
+      setTickets((prev) => [ticket, ...prev]);
+      setTicketStatusBanner({
+        type: 'error',
+        text: `Failed to delete repair booking #${displayId}: ${error}`,
+      });
+    } else {
+      setTicketStatusBanner({
+        type: 'success',
+        text: `Deleted repair booking #${displayId} permanently.`,
+      });
+    }
+  };
+
   const [savingOrderId, setSavingOrderId] = useState<string | null>(null);
+  const [deletingOrderId, setDeletingOrderId] = useState<string | null>(null);
   const [orderStatusBanner, setOrderStatusBanner] = useState<{
     type: 'success' | 'error';
     text: string;
@@ -1346,6 +1386,38 @@ export function AdminDashboardPage() {
       setOrderStatusBanner({
         type: 'success',
         text: `Order #${id} updated to "${nextStageValue}" and synced to customer dashboard.`,
+      });
+    }
+  };
+
+  const handleDeleteOrder = async (order: CustomerOrderItem) => {
+    if (
+      !window.confirm(
+        `Delete order #${order.id} (${order.customer}) permanently?`,
+      )
+    ) {
+      return;
+    }
+    setOrderStatusBanner(null);
+    setDeletingOrderId(order.id);
+    setOrders((prev) => prev.filter((o) => o.id !== order.id));
+    if (selectedOrderId === order.id) {
+      setSelectedOrderId(null);
+    }
+
+    const { error } = await deleteOrderByNumber(order.id);
+    setDeletingOrderId(null);
+
+    if (error) {
+      setOrders((prev) => [order, ...prev]);
+      setOrderStatusBanner({
+        type: 'error',
+        text: `Failed to delete order #${order.id}: ${error}`,
+      });
+    } else {
+      setOrderStatusBanner({
+        type: 'success',
+        text: `Deleted order #${order.id} permanently.`,
       });
     }
   };
@@ -2571,29 +2643,44 @@ export function AdminDashboardPage() {
                         {t.estimate}
                       </td>
                       <td
-                        className="px-4 py-3.5 text-right"
+                        className="px-4 py-3.5 text-right whitespace-nowrap"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <select
-                          aria-label={`Update repair stage for ticket ${t.id}`}
-                          value={t.stage}
-                          disabled={savingTicketId === t.id}
-                          onChange={(e) =>
-                            handleTicketStageChange(
-                              t.id,
-                              e.target.value as ServiceTicketItem['stage'],
-                            )
-                          }
-                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 focus:border-sky-500 focus:outline-none disabled:opacity-50 cursor-pointer"
-                        >
-                          {TICKET_STAGE_ORDER.map((stage) => (
-                            <option key={stage} value={stage}>
-                              {savingTicketId === t.id && stage === t.stage
-                                ? 'Saving...'
-                                : stage}
-                            </option>
-                          ))}
-                        </select>
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          <select
+                            aria-label={`Update repair stage for ticket ${t.id}`}
+                            value={t.stage}
+                            disabled={
+                              savingTicketId === t.id ||
+                              deletingTicketId === t.id
+                            }
+                            onChange={(e) =>
+                              handleTicketStageChange(
+                                t.id,
+                                e.target.value as ServiceTicketItem['stage'],
+                              )
+                            }
+                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 focus:border-sky-500 focus:outline-none disabled:opacity-50 cursor-pointer"
+                          >
+                            {TICKET_STAGE_ORDER.map((stage) => (
+                              <option key={stage} value={stage}>
+                                {savingTicketId === t.id && stage === t.stage
+                                  ? 'Saving...'
+                                  : stage}
+                              </option>
+                            ))}
+                          </select>
+                          <button
+                            type="button"
+                            disabled={deletingTicketId === t.id}
+                            onClick={() => handleDeleteTicket(t)}
+                            aria-label={`Delete repair ticket ${t.id}`}
+                            title="Delete repair booking"
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40 transition cursor-pointer"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                       );
@@ -2867,29 +2954,43 @@ export function AdminDashboardPage() {
                         </span>
                       </td>
                       <td
-                        className="px-4 py-3.5 text-right"
+                        className="px-4 py-3.5 text-right whitespace-nowrap"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <select
-                          aria-label={`Update status for order ${o.id}`}
-                          value={o.fulfillment}
-                          disabled={savingOrderId === o.id}
-                          onChange={(e) =>
-                            handleOrderStatusChange(
-                              o.id,
-                              e.target.value as CustomerOrderItem['fulfillment'],
-                            )
-                          }
-                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 focus:border-sky-500 focus:outline-none disabled:opacity-50 cursor-pointer"
-                        >
-                          {ORDER_STAGE_ORDER.map((stage) => (
-                            <option key={stage} value={stage}>
-                              {savingOrderId === o.id && stage === o.fulfillment
-                                ? 'Saving...'
-                                : stage}
-                            </option>
-                          ))}
-                        </select>
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          <select
+                            aria-label={`Update status for order ${o.id}`}
+                            value={o.fulfillment}
+                            disabled={
+                              savingOrderId === o.id || deletingOrderId === o.id
+                            }
+                            onChange={(e) =>
+                              handleOrderStatusChange(
+                                o.id,
+                                e.target.value as CustomerOrderItem['fulfillment'],
+                              )
+                            }
+                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 focus:border-sky-500 focus:outline-none disabled:opacity-50 cursor-pointer"
+                          >
+                            {ORDER_STAGE_ORDER.map((stage) => (
+                              <option key={stage} value={stage}>
+                                {savingOrderId === o.id && stage === o.fulfillment
+                                  ? 'Saving...'
+                                  : stage}
+                              </option>
+                            ))}
+                          </select>
+                          <button
+                            type="button"
+                            disabled={deletingOrderId === o.id}
+                            onClick={() => handleDeleteOrder(o)}
+                            aria-label={`Delete order ${o.id}`}
+                            title="Delete order"
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40 transition cursor-pointer"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                     ))
