@@ -240,3 +240,41 @@ html.dark option {
   background-color: #0d1726;
   color: #f1f5f9;
 }
+
+/* Festive Santa Sleigh flight animation */
+@keyframes santa-fly {
+  0% {
+    transform: translateX(-240px);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  72% {
+    transform: translateX(calc(100vw + 80px));
+    opacity: 1;
+  }
+  75%,
+  100% {
+    transform: translateX(calc(100vw + 80px));
+    opacity: 0;
+  }
+}
+
+@keyframes santa-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.5deg);
+  }
+}
+
+.animate-santa-fly {
+  animation: santa-fly 22s linear infinite;
+}
+
+.animate-santa-bob {
+  animation: santa-bob 2.6s ease-in-out infinite;
+}
