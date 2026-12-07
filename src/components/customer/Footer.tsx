@@ -4,7 +4,6 @@ import {
   Mail,
   Phone,
   Clock,
-  MapPin,
   ArrowRight,
   CheckCircle2,
   ShieldCheck,
@@ -151,12 +150,6 @@ export function Footer() {
             </p>
 
             <div className="space-y-2 pt-1 text-xs text-slate-400">
-              <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 text-sky-400 shrink-0" />
-                <span>
-                  130/55, Wijaya Sewana, Honnanthara South, Piliyandala
-                </span>
-              </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 text-sky-400 shrink-0" />
                 <a

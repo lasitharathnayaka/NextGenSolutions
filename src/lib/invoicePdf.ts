@@ -102,7 +102,7 @@ export function downloadOrderInvoicePdf(order: DbOrderRecord): void {
     0.95,
   );
   drawText(
-    '130/55, Wijaya Sewana, Honnanthara South, Piliyandala  |  WhatsApp: +94 71 350 3365',
+    'NextGenSolution  |  Sri Lanka  |  WhatsApp: +94 71 350 3365',
     44,
     756,
     8.5,

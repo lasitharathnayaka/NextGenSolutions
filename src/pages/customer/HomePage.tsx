@@ -46,7 +46,7 @@ const CATEGORIES = [
     description:
       'High-performance RAM kits, NVMe SSDs, and flagship GPUs.',
     icon: Cpu,
-    href: '/catalog?category=RAM',
+    href: '/catalog?category=RAM - Brand New',
     filter: null,
   },
   {

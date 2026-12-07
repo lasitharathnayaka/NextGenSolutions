@@ -47,7 +47,8 @@ function mapDbProductToCatalog(p: DbProduct): CatalogProduct {
   const category: ProductCategory =
     p.category === 'Laptops' ||
     p.category === 'Desktops' ||
-    p.category === 'RAM' ||
+    p.category === 'RAM - Brand New' ||
+    p.category === 'RAM - Used' ||
     p.category === 'SSD / Storage' ||
     p.category === 'Motherboard - Intel' ||
     p.category === 'Motherboard - AMD' ||
@@ -58,25 +59,29 @@ function mapDbProductToCatalog(p: DbProduct): CatalogProduct {
     p.category === 'Keyboard & Mouse' ||
     p.category === 'Speakers & Headsets'
       ? p.category
-      : rawCat.includes('storage') || rawCat.includes('ssd') || rawCat.includes('hdd')
-        ? 'SSD / Storage'
-        : rawCat.includes('motherboard')
-          ? rawCat.includes('amd')
-            ? 'Motherboard - AMD'
-            : 'Motherboard - Intel'
-          : rawCat.includes('processor') || rawCat.includes('cpu')
-            ? 'Processors'
-            : rawCat.includes('power') || rawCat.includes('ups')
-              ? 'Power Supply & UPS'
-              : rawCat.includes('cool') || rawCat.includes('light')
-                ? 'Cooling & Lighting'
-                : rawCat.includes('casing')
-                  ? 'Casings'
-                  : rawCat.includes('keyboard') || rawCat.includes('mouse')
-                    ? 'Keyboard & Mouse'
-                    : rawCat.includes('speaker') || rawCat.includes('headset')
-                      ? 'Speakers & Headsets'
-                      : 'RAM';
+      : p.category === 'RAM' || rawCat.includes('ram')
+        ? p.condition === 'Brand New'
+          ? 'RAM - Brand New'
+          : 'RAM - Used'
+        : rawCat.includes('storage') || rawCat.includes('ssd') || rawCat.includes('hdd')
+          ? 'SSD / Storage'
+          : rawCat.includes('motherboard')
+            ? rawCat.includes('amd')
+              ? 'Motherboard - AMD'
+              : 'Motherboard - Intel'
+            : rawCat.includes('processor') || rawCat.includes('cpu')
+              ? 'Processors'
+              : rawCat.includes('power') || rawCat.includes('ups')
+                ? 'Power Supply & UPS'
+                : rawCat.includes('cool') || rawCat.includes('light')
+                  ? 'Cooling & Lighting'
+                  : rawCat.includes('casing')
+                    ? 'Casings'
+                    : rawCat.includes('keyboard') || rawCat.includes('mouse')
+                      ? 'Keyboard & Mouse'
+                      : rawCat.includes('speaker') || rawCat.includes('headset')
+                        ? 'Speakers & Headsets'
+                        : 'RAM - Brand New';
   const brand: ProductBrand =
     p.brand === 'Dell' ||
     p.brand === 'Lenovo' ||
@@ -120,7 +125,8 @@ const CONDITIONS: ProductCondition[] = [
 const CATEGORIES: ProductCategory[] = [
   'Laptops',
   'Desktops',
-  'RAM',
+  'RAM - Brand New',
+  'RAM - Used',
   'SSD / Storage',
   'Motherboard - Intel',
   'Motherboard - AMD',
@@ -314,7 +320,9 @@ export function CatalogPage() {
         const categoryAliases =
           item.category === 'SSD / Storage'
             ? 'ssd hdd nvme storage drive'
-            : item.category === 'RAM'
+            : item.category === 'RAM' ||
+                item.category === 'RAM - Brand New' ||
+                item.category === 'RAM - Used'
               ? 'ram memory ddr4 ddr5'
               : item.category === 'Motherboard - Intel'
                 ? 'motherboard mobo intel lga board'
@@ -538,6 +546,8 @@ export function CatalogPage() {
       case 'Desktops':
         return Monitor;
       case 'RAM':
+      case 'RAM - Brand New':
+      case 'RAM - Used':
       case 'Processors':
         return Cpu;
       case 'SSD / Storage':

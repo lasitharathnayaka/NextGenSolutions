@@ -348,7 +348,7 @@ export function AuthPage({
             </div>
             <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] text-slate-400">
               <MapPin className="h-3 w-3 text-sky-400" />
-              <span>Piliyandala Service Hub · Honnanthara South</span>
+              <span>NextGenSolution · Sri Lanka</span>
             </p>
           </div>
         </div>

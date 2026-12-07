@@ -405,10 +405,10 @@ export function SupportPage() {
             </div>
             <div className="mt-4">
               <h2 className="text-sm font-bold text-slate-900">
-                Piliyandala Service Hub
+                Service &amp; Support Hub
               </h2>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-                130/55, Wijaya Sewana, Honnanthara South, Piliyandala
+                Islandwide Delivery &amp; WhatsApp Support · Sri Lanka
               </p>
             </div>
           </div>
@@ -694,15 +694,9 @@ export function SupportPage() {
                 Direct Service Lab Contact
               </p>
               <h3 className="mt-1 text-sm font-bold">
-                NextGenSolution Piliyandala Hub
+                NextGenSolution Support Team
               </h3>
               <div className="mt-4 space-y-2.5 text-xs text-slate-300">
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
-                  <span>
-                    130/55, Wijaya Sewana, Honnanthara South, Piliyandala
-                  </span>
-                </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-sky-400" />
                   <a

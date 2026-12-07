@@ -3,6 +3,8 @@ export type ProductCategory =
   | 'Laptops'
   | 'Desktops'
   | 'RAM'
+  | 'RAM - Brand New'
+  | 'RAM - Used'
   | 'SSD / Storage'
   | 'Motherboard - Intel'
   | 'Motherboard - AMD'

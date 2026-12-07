@@ -87,7 +87,8 @@ interface AdminInventoryItem {
   category:
     | 'Laptops'
     | 'Desktops'
-    | 'RAM'
+    | 'RAM - Brand New'
+    | 'RAM - Used'
     | 'Storage'
     | 'Motherboard - Intel'
     | 'Motherboard - AMD'
@@ -109,6 +110,7 @@ interface AdminInventoryItem {
   osInstallation?: string;
   description?: string;
   image: string;
+  images?: string[];
 }
 
 interface ServiceTicketItem {
@@ -688,7 +690,14 @@ export function AdminDashboardPage() {
           id: r.id,
           name: r.name,
           subtitle: r.subtitle ?? '',
-          category: r.category === 'SSD / Storage' ? 'Storage' : r.category,
+          category:
+            r.category === 'SSD / Storage'
+              ? 'Storage'
+              : r.category === 'RAM'
+                ? r.condition === 'Brand New'
+                  ? 'RAM - Brand New'
+                  : 'RAM - Used'
+                : r.category,
           condition: r.condition,
           sku: r.sku,
           serial: r.serial_number ?? 'N/A',
@@ -700,7 +709,11 @@ export function AdminDashboardPage() {
           batteryHealth: r.battery_health ?? undefined,
           osInstallation: r.os_installation ?? undefined,
           description: r.description ?? undefined,
-          image: r.image_urls[0] ?? '/images/dell-xps-15.jpg',
+          image: r.image_urls?.[0] ?? '/images/dell-xps-15.jpg',
+          images:
+            Array.isArray(r.image_urls) && r.image_urls.length > 0
+              ? r.image_urls
+              : [],
         })),
       );
     });
@@ -980,7 +993,8 @@ export function AdminDashboardPage() {
     const prefixMap: Record<AdminInventoryItem['category'], string> = {
       Laptops: 'NGS-LAP',
       Desktops: 'NGS-DSK',
-      RAM: 'NGS-RAM',
+      'RAM - Brand New': 'NGS-RMB',
+      'RAM - Used': 'NGS-RMU',
       Storage: 'NGS-STG',
       'Motherboard - Intel': 'NGS-MBI',
       'Motherboard - AMD': 'NGS-MBA',
@@ -1019,7 +1033,7 @@ export function AdminDashboardPage() {
     setFormBatteryHealth('100% Factory New');
     setFormOsInstallation('Windows 11 Pro (Licensed)');
     setFormDescription('');
-    setFormImages(['/images/dell-xps-15.jpg']);
+    setFormImages([]);
     setImageUrlInput('');
     setProductModalOpen(true);
   };
@@ -1055,7 +1069,13 @@ export function AdminDashboardPage() {
           : 'Windows 11 Pro (Licensed)'),
     );
     setFormDescription(item.description ?? '');
-    setFormImages([item.image]);
+    setFormImages(
+      item.images && item.images.length > 0
+        ? item.images
+        : item.image && item.image !== '/images/dell-xps-15.jpg'
+          ? [item.image]
+          : [],
+    );
     setImageUrlInput('');
     setProductModalOpen(true);
   };
@@ -1126,6 +1146,7 @@ export function AdminDashboardPage() {
       osInstallation: formOsInstallation,
       description: formDescription.trim() || undefined,
       image: formImages[0] ?? '/images/dell-xps-15.jpg',
+      images: formImages,
     };
 
     if (isFirebaseConfigured) {
@@ -1207,7 +1228,7 @@ export function AdminDashboardPage() {
 
     const { error } = await upsertProduct({
       id: item.id,
-      slug,
+      slug: `${slug}-${item.sku.toLowerCase()}`,
       sku: item.sku,
       serial_number: item.serial,
       name: item.name,
@@ -1218,16 +1239,21 @@ export function AdminDashboardPage() {
       condition_label: item.condition,
       ram_capacity: null,
       price: item.price,
+      purchase_price: item.purchasePrice ?? null,
       stock: nextStock,
       warranty: item.warranty,
       warranty_tone: item.warranty.toLowerCase().includes('seller')
         ? 'seller'
         : 'official',
+      battery_health: item.batteryHealth ?? null,
+      os_installation: item.osInstallation ?? null,
+      description: item.description ?? null,
       specs: item.subtitle
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean),
-      image_urls: [item.image],
+      image_urls:
+        item.images && item.images.length > 0 ? item.images : [item.image],
       is_featured: false,
       is_active: true,
     });
@@ -4039,13 +4065,19 @@ export function AdminDashboardPage() {
                               setFormBatteryHealth('N/A (Desktop / Component)');
                               setFormOsInstallation('N/A (Component / Storage)');
                             }
+                            if (nextCategory === 'RAM - Brand New') {
+                              setFormCondition('Brand New');
+                            } else if (nextCategory === 'RAM - Used') {
+                              setFormCondition('Used - Grade A');
+                            }
                           }
                         }}
                         className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none cursor-pointer"
                       >
                         <option value="Laptops">Laptops</option>
                         <option value="Desktops">Desktops</option>
-                        <option value="RAM">RAM</option>
+                        <option value="RAM - Brand New">RAM - Brand New</option>
+                        <option value="RAM - Used">RAM - Used</option>
                         <option value="Storage">SSD / Storage</option>
                         <option value="Motherboard - Intel">
                           Motherboard - Intel
