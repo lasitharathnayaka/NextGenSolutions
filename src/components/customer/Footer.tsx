@@ -342,9 +342,14 @@ export function Footer() {
             <span className="hidden sm:inline text-slate-700">•</span>
             <span className="text-slate-400">
               Designed &amp; Developed by{' '}
-              <span className="font-semibold text-sky-400">
+              <a
+                href="https://wa.me/94760336703?text=Hi%20Lasitha%2C%20I%20would%20like%20to%20inquire%20about%20creating%20a%20website."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-sky-400 hover:text-sky-300 hover:underline transition"
+              >
                 Lasitha Rathnayake
-              </span>
+              </a>
             </span>
           </div>
 
