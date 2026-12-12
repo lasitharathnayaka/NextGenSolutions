@@ -59,7 +59,7 @@ export function CustomerLayout() {
       </main>
       <Footer />
       <ChristmasTreeBadge visible={snowEnabled} />
-      {!isAdminOrStaff && <WhatsAppFloatingButton />}
+      {!isAdminOrStaff && <WhatsAppFloatingButton showSanta={snowEnabled} />}
     </div>
   );
 }

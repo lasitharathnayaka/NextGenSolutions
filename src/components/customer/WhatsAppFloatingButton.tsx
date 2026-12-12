@@ -1,3 +1,5 @@
+import { ChristmasSantaMascot } from './ChristmasSantaMascot';
+
 const ADMIN_WHATSAPP_NUMBER = (
   (import.meta.env.VITE_ADMIN_WHATSAPP as string | undefined) || '94713503365'
 ).replace(/\D/g, '');
@@ -5,7 +7,7 @@ const ADMIN_WHATSAPP_NUMBER = (
 const DEFAULT_INQUIRY_MESSAGE =
   "Hi NextGenSolution! I'd like to get more information about your products and services.";
 
-export function WhatsAppFloatingButton() {
+export function WhatsAppFloatingButton({ showSanta = false }: { showSanta?: boolean }) {
   const whatsappUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(
     DEFAULT_INQUIRY_MESSAGE,
   )}`;
@@ -18,6 +20,7 @@ export function WhatsAppFloatingButton() {
       aria-label="Chat with NextGenSolution on WhatsApp"
       className="group fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-2xl border border-emerald-400/50 bg-[#0d1726]/95 px-3.5 py-3 text-white shadow-[0_0_26px_rgba(37,211,102,0.28)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400 hover:shadow-[0_0_36px_rgba(37,211,102,0.5)] sm:px-4"
     >
+      <ChristmasSantaMascot visible={showSanta} />
       {/* WhatsApp Icon Circle with Online Pulse */}
       <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#25D366] to-[#16a34a] text-white shadow-md shadow-emerald-500/30 transition-transform duration-300 group-hover:scale-105">
         <span
