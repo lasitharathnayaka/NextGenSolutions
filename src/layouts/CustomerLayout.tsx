@@ -8,6 +8,7 @@ import { WhatsAppFloatingButton } from '@/components/customer/WhatsAppFloatingBu
 import { ChristmasSnowfall } from '@/components/customer/ChristmasSnowfall';
 import { ChristmasTreeBadge } from '@/components/customer/ChristmasTreeBadge';
 import { ChristmasSantaSleigh } from '@/components/customer/ChristmasSantaSleigh';
+import { ChristmasCountdown } from '@/components/customer/ChristmasCountdown';
 import { useAuth } from '@/contexts/AuthContext';
 
 export function CustomerLayout() {
@@ -22,12 +23,16 @@ export function CustomerLayout() {
 
       {bannerVisible && (
         <div className="relative z-50 bg-gradient-to-r from-[#0c4a6e] via-[#0369a1] to-[#0f172a] px-4 py-1.5 text-center text-[11px] font-medium text-sky-50 border-b border-sky-400/20">
-          <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 pr-16 sm:pr-0">
+          <div className="mx-auto flex max-w-7xl items-center justify-center gap-2.5 pr-20 sm:pr-28">
             <span className="truncate">
               🎄 Season&apos;s Greetings from{' '}
               <strong className="font-bold text-white">NextGenSolution</strong>!
-              Merry Christmas &amp; Happy Holidays — Explore Festive Tech Deals ❄️
+              <span className="hidden lg:inline">
+                {' '}
+                Merry Christmas &amp; Happy Holidays — Explore Festive Tech Deals ❄️
+              </span>
             </span>
+            <ChristmasCountdown />
           </div>
           <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1.5">
             <button
